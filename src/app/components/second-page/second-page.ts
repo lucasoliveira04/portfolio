@@ -110,7 +110,7 @@ export class SecondPage implements OnInit, AfterViewInit {
 
   private loadExperiences(): void {
     this.translate.get('EXPERIENCE.LIST').subscribe((list: Experience[]) => {
-      this.experiences = list
+      this.experiences = (Array.isArray(list) ? list : [])
         .filter((experience) => experience.visible !== false)
         .map((experience) => ({
           ...experience,
