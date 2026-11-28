@@ -12,36 +12,40 @@
     "printWidth": 100,
     "singleQuote": true,
     "overrides": [
-      { "files": "*.html", "options": { "parser": "angular" } }
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
     ]
   },
   "private": true,
   "packageManager": "npm@11.8.0",
   "dependencies": {
-    "@angular/animations": "^21.2.17",
-    "@angular/common": "^21.2.17",
-    "@angular/compiler": "^21.2.17",
-    "@angular/core": "^21.2.17",
-    "@angular/forms": "^21.2.17",
-    "@angular/platform-browser": "^21.2.17",
-    "@angular/router": "^21.2.17",
-    "@fortawesome/fontawesome-free": "^7.2.0",
+    "@angular/animations": "^21.2.26",
+    "@angular/common": "^21.2.26",
+    "@angular/compiler": "^21.2.26",
+    "@angular/core": "^21.2.26",
+    "@angular/forms": "^21.2.26",
+    "@angular/platform-browser": "^21.2.26",
+    "@angular/router": "^21.2.26",
+    "@fortawesome/fontawesome-free": "^7.3.1",
     "@ngx-translate/core": "^17.0.0",
     "@ngx-translate/http-loader": "^17.0.0",
-    "firebase": "^12.9.0",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@angular/build": "^21.2.17",
-    "@angular/cli": "^21.2.17",
-    "@angular/compiler-cli": "^21.2.17",
-    "@angular/localize": "^21.2.17",
-    "@tailwindcss/postcss": "^4.1.12",
+    "@angular/build": "^21.2.31",
+    "@angular/cli": "^21.2.31",
+    "@angular/compiler-cli": "^21.2.26",
+    "@angular/localize": "^21.2.26",
+    "@tailwindcss/postcss": "^4.3.5",
     "jsdom": "^27.1.0",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^4.1.12",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
     "typescript": "~5.9.2",
-    "vitest": "^4.0.8"
+    "vitest": "^4.1.12"
   }
 }
