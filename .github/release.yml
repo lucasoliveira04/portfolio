@@ -1,0 +1,14 @@
+# Agrupa as notas geradas automaticamente nas releases
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+  categories:
+    - title: Novidades
+      labels: [enhancement, feature]
+    - title: Correções
+      labels: [bug, fix]
+    - title: Dependências
+      labels: [dependencies]
+    - title: Outras mudanças
+      labels: ["*"]
