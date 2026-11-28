@@ -42,7 +42,7 @@
     "@angular/compiler-cli": "^22.3.0",
     "@angular/localize": "^22.3.0",
     "@tailwindcss/postcss": "^4.3.5",
-    "jsdom": "^27.1.0",
+    "jsdom": "^31.0.1",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
