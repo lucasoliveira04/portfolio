@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { SOCIAL_LINKS } from '../../constants/social.constants';
 import { FOOTER_NAV_ITEMS, FOOTER_OWNER } from '../../constants/footer.constants';
@@ -7,6 +7,7 @@ import { FOOTER_NAV_ITEMS, FOOTER_OWNER } from '../../constants/footer.constants
   selector: 'app-footer',
   standalone: true,
   imports: [TranslateModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './footer.html',
 })
 export class FooterComponent implements OnInit {

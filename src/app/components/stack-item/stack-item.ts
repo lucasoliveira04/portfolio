@@ -1,7 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-stack-item',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './stack-item.html',
 })
 export class StackItem {

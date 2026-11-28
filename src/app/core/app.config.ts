@@ -1,6 +1,6 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpClient } from '@angular/common/http';
 import { provideTranslateService, TranslateLoader, TranslateParser } from '@ngx-translate/core';
 import { PortfolioTranslateParser } from './portfolio-translate-parser';
@@ -17,7 +17,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     {
       provide: TRANSLATE_HTTP_LOADER_CONFIG,
       useValue: { prefix: './assets/i18n/', suffix: '.json' },

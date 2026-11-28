@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -6,6 +6,7 @@ import { RouterModule } from '@angular/router';
   imports: [RouterModule],
   standalone: true,
   templateUrl: './notfound.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./notfound.css', '../../../styles.css'],
 })
 export class Notfound {}

@@ -6,6 +6,7 @@ import {
   ViewChildren,
   ElementRef,
   ChangeDetectorRef,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
@@ -42,6 +43,7 @@ interface Experience {
   imports: [TranslateModule, CommonModule],
   templateUrl: './second-page.html',
   styleUrl: './second-page.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('cardEnter', [
       transition(':enter', [

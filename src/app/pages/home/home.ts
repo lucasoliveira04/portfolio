@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FirstPage } from '../../components/first_page/firstPage';
 import { HeaderService } from '../../services/header/header.service';
 import { SecondPage } from '../../components/second-page/second-page';
@@ -11,6 +11,7 @@ import { FooterComponent } from '../../components/footer/footer';
   imports: [FirstPage, SecondPage, AboutMe, ContactComponent, FooterComponent],
   standalone: true,
   templateUrl: './home.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.css',
 })
 export class Home implements OnInit {

@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CAREER_START, INTERESTS, SKILLS, TIMELINE } from '../../constants/about.constants';
 @Component({
   selector: 'app-about-me',
   imports: [TranslateModule],
   templateUrl: './about-me.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './about-me.css',
 })
 export class AboutMe {
