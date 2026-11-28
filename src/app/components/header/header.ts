@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { HeaderService } from '../../services/header/header.service';
@@ -11,6 +11,7 @@ import { LOGO, NAV_ITEMS, VERSIONS, SUPPORTED_LANGUAGES } from '../../constants/
   imports: [RouterModule, TranslateModule],
   templateUrl: './header.html',
   styleUrls: ['./header.css', '../../../styles.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('slideDown', [
       transition(':enter', [

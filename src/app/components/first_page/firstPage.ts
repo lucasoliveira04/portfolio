@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Header } from '../header/header';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StackItem } from '../stack-item/stack-item';
@@ -11,6 +11,7 @@ import { Subscription } from 'rxjs';
   imports: [Header, TranslateModule, StackItem],
   standalone: true,
   templateUrl: './firstPage.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./firstPage.css', '../../../styles.css'],
 })
 export class FirstPage implements OnInit, OnDestroy {
