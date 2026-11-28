@@ -1,0 +1,108 @@
+name: Release
+
+# Disparo manual: Actions > Release > Run workflow
+# Cria a tag vX.Y.Z e a release no GitHub, com notas geradas a partir dos PRs.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Tipo de incremento sobre a última release"
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      version:
+        description: "Versão exata (ex.: 2.1.0). Se preenchida, ignora o incremento acima"
+        type: string
+        required: false
+      prerelease:
+        description: "Marcar como pré-release"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # Só publica a partir da main
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Calcular versão
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_BUMP: ${{ inputs.bump }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_VERSION" ]; then
+            version="${INPUT_VERSION#v}"
+          else
+            last="$(git tag --list --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n1 || true)"
+            last="${last:-v0.0.0}"
+            IFS=. read -r major minor patch <<< "${last#v}"
+            case "$INPUT_BUMP" in
+              major) version="$((major + 1)).0.0" ;;
+              minor) version="${major}.$((minor + 1)).0" ;;
+              *)     version="${major}.${minor}.$((patch + 1))" ;;
+            esac
+            echo "Última release: $last"
+          fi
+
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Versão inválida: '$version' (use o formato X.Y.Z)"
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/v${version}" > /dev/null; then
+            echo "::error::A tag v${version} já existe"
+            exit 1
+          fi
+
+          echo "Nova versão: v${version}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test -- --watch=false
+      - run: npm run build
+
+      - name: Empacotar build
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          (cd dist/portfolio/browser && zip -qr "$GITHUB_WORKSPACE/portfolio-v${VERSION}.zip" .)
+          ls -lh "portfolio-v${VERSION}.zip"
+
+      - name: Criar release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          set -euo pipefail
+          flags=()
+          if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+          gh release create "v${VERSION}" "portfolio-v${VERSION}.zip" \
+            --target "$GITHUB_SHA" \
+            --title "v${VERSION}" \
+            --generate-notes \
+            "${flags[@]}"
+          echo "### Release v${VERSION} criada" >> "$GITHUB_STEP_SUMMARY"
+          echo "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/v${VERSION}" >> "$GITHUB_STEP_SUMMARY"
