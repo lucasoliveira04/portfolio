@@ -1,8 +1,10 @@
 import { SOCIAL_LINKS } from './social.constants';
 
+// Currículos servidos pelo próprio site (arquivos em public/resume/).
+// Para atualizar: substitua os PDFs mantendo os nomes e abra um PR.
 export const RESUME_URLS: Record<string, string> = {
-  en: 'https://github.com/lucasoliveira04/portfolio/releases/download/v2.0.0/Curriculum.pdf',
-  pt: 'https://github.com/lucasoliveira04/portfolio/releases/download/v2.0.0/Curriculo.pdf',
+  en: '/resume/Curriculum.pdf',
+  pt: '/resume/Curriculo.pdf',
 };
 export const PROFILE = {
   imgPerfil: 'img/eu/eu_pessoa_real.png',
