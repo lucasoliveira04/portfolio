@@ -26,34 +26,51 @@
     "CLIENTS_SUFFIX": "nesta empresa",
     "LIST": [
       {
-        "period": "Ago 2025 — Atual",
-        "role": "Desenvolvedor Back End",
-        "company": "SMIT - Soluções Mobile Inovadoras Tecnológicas",
-        "description": "Atuação em projetos de diferentes clientes, desenvolvendo soluções backend com Java, Spring Framework e Postgres.",
+        "period": "Out 2026 — Atual",
+        "role": "Desenvolvedor Java",
+        "company": "Nava | Tech for Business",
+        "description": "Alocado no cliente Santander, atuando em projetos de modernização e segurança de aplicações Java: migrações do Java 11 para o Java 17 e atualização de versões do Spring Framework com vulnerabilidades conhecidas (CVEs), fortalecendo a segurança das APIs e a confiabilidade e manutenção das aplicações.",
         "techs": [
           "Java",
-          "Spring Framework",
-          "Github Actions",
+          "Spring Framework"
+        ],
+        "visible": true
+      },
+      {
+        "period": "Ago 2025 — Out 2026",
+        "role": "Desenvolvedor Java",
+        "company": "SMIT - Soluções Mobile e Inovação Tecnológica",
+        "description": "Desenvolvimento, evolução e sustentação de aplicações back-end para os setores financeiro e de energia, aplicando SOLID, Design Patterns e Clean Code. Testes unitários e de integração com JUnit e Mockito, processamento assíncrono e reativo com Spring Reactor e observabilidade com OpenTelemetry, Prometheus, Grafana, Loki, Promtail e Jaeger.",
+        "techs": [
+          "Java",
+          "Kotlin",
+          "Spring Boot",
+          "Spring Reactor",
+          "GitHub Actions",
+          "OpenTelemetry",
+          "Grafana",
           "PostgreSQL"
         ],
         "clients": [
           {
             "name": "Rede Compras",
-            "period": "Ago 2025 — Atual",
-            "role": "Desenvolvedor Back End",
+            "period": "Ago 2025 — Out 2026",
+            "role": "Desenvolvedor Java",
             "techs": [
               "Java",
               "Spring Framework",
-              "Github Actions",
-              "Postgres"
+              "COBOL",
+              "GitHub Actions",
+              "OpenTelemetry",
+              "PostgreSQL"
             ],
-            "description": "Refatoração de APIs REST e desenvolvimento de sistemas com comunicação TCP. Migração de aplicações do Java 17 para Java 21 e 25, participação no projeto de carteira virtual para cartões LeCard, implementação de observabilidade em serviços Java e criação de pipeline de deploy com GitHub Actions.",
+            "description": "Desenvolvimento de APIs REST e microsserviços para sistemas financeiros, com integração a sistemas legados em Mainframe COBOL via TCP, orquestrando regras de negócio entre as plataformas modernas e o ambiente legado. Participação na integração da carteira digital LeCard com Elo, Google Pay e Apple Pay, com camadas de autenticação e criptografia (3DES, ECC e RKS). Migração de aplicações para Java 21 e 25, observabilidade em serviços Java e pipelines de CI/CD com GitHub Actions para APIs e bibliotecas internas.",
             "visible": true
           },
           {
             "name": "Bow-e",
             "visible": true,
-            "role": "Desenvolvedor Back End",
+            "role": "Desenvolvedor Java",
             "techs": [
               "Kotlin",
               "Spring Boot",
@@ -62,7 +79,7 @@
               "Angular",
               "TypeScript"
             ],
-            "description": "Desenvolvimento de funcionalidades com Kotlin, Spring Boot e MySQL para grandes volumes de requisições de créditos, débitos e faturamento na gestão de energia. Otimização de consultas SQL com índices e eliminação de problemas de N+1 em JPA/Hibernate. Criação de interfaces e formulários com Angular e TypeScript integrados a APIs REST, participação em code reviews e discussões de arquitetura."
+            "description": "Desenvolvimento de funcionalidades críticas de uma plataforma de faturamento do setor de energia com Kotlin, Spring Boot e MySQL: ajustes financeiros, edição de dados de faturas, reprocessamento de cobranças e arquivamento em massa, com conformidade com regras de negócio, auditoria e rastreabilidade, para grandes volumes de créditos e débitos. Otimização de consultas SQL com índices e eliminação de problemas de N+1 em JPA/Hibernate. Criação de interfaces e formulários com Angular e TypeScript integrados a APIs REST, participação em code reviews e discussões de arquitetura."
           },
           {
             "name": "Top Doc",
@@ -78,10 +95,10 @@
         "visible": true
       },
       {
-        "period": "Abril 2025 — Ago 2025",
-        "role": "Desenvolvedor Full Stack",
+        "period": "Mai 2025 — Ago 2025",
+        "role": "Estagiário Full Stack",
         "company": "Planet Eco Services",
-        "description": "Desenvolvimento de soluções para monitoramento de consumo de água em reservatórios e condomínios. Criação de microserviços em Python (Flask) para geração de relatórios utilizando RabbitMQ e Redis, além do desenvolvimento de uma central web em React e TypeScript para visualização de dados. Também realizei manutenção de queries no Oracle e desenvolvi bots para WhatsApp e Telegram.",
+        "description": "Desenvolvimento de soluções para monitoramento de consumo de água em reservatórios e condomínios. Microsserviços em Python (Flask) e APIs REST para integrações internas e externas, com RabbitMQ e Redis, e uma central web em React e TypeScript para visualização de dados. Manutenção e evolução de sistemas desktop em Python, otimização de queries SQL (Oracle), automações com Google Apps Script, APIs para processamento de arquivos XLSX e CSV e bots para WhatsApp e Telegram. Contato direto com clientes para levantamento de requisitos.",
         "techs": [
           "Python",
           "Flask",
@@ -89,18 +106,21 @@
           "React",
           "Typescript",
           "Oracle",
-          "Redis"
+          "Redis",
+          "Google Apps Script"
         ],
         "visible": true
       },
       {
         "period": "Jun 2024 — Fev 2025",
-        "role": "Desenvolvedor Game",
-        "company": "Nosso mar salve os patinhos",
-        "description": "Jogo desenvolvido de forma autônoma na Unity com C#, neste projeto atuei como programador e líder do projeto. O objetivo do jogo é conscientizar as pessoas a não poluir o meio ambiente.",
+        "role": "Líder da Equipe de Desenvolvimento",
+        "company": "UNINOVE — Empresa Júnior",
+        "description": "Liderei a equipe de desenvolvimento do jogo educativo \"Nosso Mar, Salve os Patinhos\", de conscientização sobre a poluição nas praias, entregue ao Colégio Emílio Rosseu. Coordenação da equipe e das entregas, levantamento de requisitos com o cliente, apoio em decisões técnicas e desenvolvimento de funcionalidades em Unity 2D e C#. Apresentação do projeto em uma feira cultural, alcançando centenas de pessoas.",
         "techs": [
           "C#",
-          "Unity"
+          "Unity 2D",
+          "SOLID",
+          "POO"
         ],
         "links": [
           {
@@ -131,7 +151,13 @@
     "LOCATION_LABEL": "Localização",
     "LOCATION_VALUE": "Brasil 🇧🇷",
     "EXPERIENCE_LABEL": "Experiência",
-    "EXPERIENCE_VALUE": "1+ anos",
+    "EXPERIENCE_FMT": {
+      "YEAR": "{{n}} ano",
+      "YEARS": "{{n}} anos",
+      "MONTH": "{{n}} mês",
+      "MONTHS": "{{n}} meses",
+      "AND": "e"
+    },
     "FOCUS_LABEL": "Foco",
     "FOCUS_VALUE": "Back-End",
     "STATUS_LABEL": "Status",
@@ -155,19 +181,24 @@
     ],
     "TIMELINE": [
       {
-        "year": "2025 - Atual",
-        "title": "Desenvolvedor Back-End @ SMIT",
-        "description": "Java, Spring Boot - clientes Rede Compras & Bow-e"
+        "year": "2026 - Atual",
+        "title": "Desenvolvedor Java @ Nava (Santander)",
+        "description": "Modernização e segurança de aplicações Java: migração do Java 11 para o 17 e correção de CVEs no Spring"
+      },
+      {
+        "year": "2025 - 2026",
+        "title": "Desenvolvedor Java @ SMIT",
+        "description": "Java, Kotlin, Spring Boot - setores financeiro e de energia (Rede Compras & Bow-e)"
       },
       {
         "year": "2025",
-        "title": "Desenvolvedor Full Stack @ Planet Eco Services",
+        "title": "Estagiário Full Stack @ Planet Eco Services",
         "description": "Python, Flask, React, RabbitMQ, Redis, Oracle"
       },
       {
         "year": "2024",
-        "title": "Projeto Acadêmico - Game Developer",
-        "description": "Jogo em Unity & C# desenvolvido em equipe na faculdade. Líder técnico do projeto, publicado na Play Store."
+        "title": "Empresa Júnior - Líder de Desenvolvimento @ UNINOVE",
+        "description": "Jogo educativo em Unity & C# liderado por mim e entregue a uma escola. Publicado na Play Store."
       },
       {
         "year": "2023",

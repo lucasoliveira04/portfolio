@@ -26,34 +26,51 @@
     "CLIENTS_SUFFIX": "at this company",
     "LIST": [
       {
-        "period": "Aug 2025 — Present",
-        "role": "Backend Developer",
-        "company": "SMIT - Innovative Mobile Technology Solutions",
-        "description": "Working on projects for different clients, developing backend solutions with Java, Spring Boot and Postgres.",
+        "period": "Oct 2026 — Present",
+        "role": "Java Developer",
+        "company": "Nava | Tech for Business",
+        "description": "Allocated to client Santander, working on Java application modernization and security projects: migrations from Java 11 to Java 17 and upgrades of Spring Framework versions with known vulnerabilities (CVEs), strengthening API security and improving application reliability and maintainability.",
         "techs": [
           "Java",
+          "Spring Framework"
+        ],
+        "visible": true
+      },
+      {
+        "period": "Aug 2025 — Oct 2026",
+        "role": "Java Developer",
+        "company": "SMIT - Mobile Solutions and Technological Innovation",
+        "description": "Development, evolution and support of back-end applications for the financial and energy sectors, applying SOLID, Design Patterns and Clean Code. Unit and integration tests with JUnit and Mockito, asynchronous and reactive processing with Spring Reactor, and observability with OpenTelemetry, Prometheus, Grafana, Loki, Promtail and Jaeger.",
+        "techs": [
+          "Java",
+          "Kotlin",
           "Spring Boot",
-          "Github Actions",
+          "Spring Reactor",
+          "GitHub Actions",
+          "OpenTelemetry",
+          "Grafana",
           "PostgreSQL"
         ],
         "clients": [
           {
             "name": "Rede Compras",
-            "period": "Aug 2025 — Present",
-            "role": "Backend Developer",
+            "period": "Aug 2025 — Oct 2026",
+            "role": "Java Developer",
             "techs": [
               "Java",
               "Spring Framework",
-              "Github Actions",
-              "Postgres"
+              "COBOL",
+              "GitHub Actions",
+              "OpenTelemetry",
+              "PostgreSQL"
             ],
-            "description": "Refactoring REST APIs and developing systems with TCP communication. Migrating applications from Java 17 to Java 21 and 25, participating in the virtual wallet project for LeCard cards, implementing observability in Java services, and creating a deployment pipeline with GitHub Actions.",
+            "description": "Developed REST APIs and microservices for financial systems, integrating with legacy Mainframe COBOL systems over TCP and orchestrating business rules between modern platforms and the legacy environment. Took part in integrating the LeCard digital wallet with Elo, Google Pay and Apple Pay, building authentication and encryption layers (3DES, ECC and RKS). Migrated applications to Java 21 and 25, added observability to Java services and built CI/CD pipelines with GitHub Actions for APIs and internal libraries.",
             "visible": true
           },
           {
             "name": "Bow-e",
             "visible": true,
-            "role": "Backend Developer",
+            "role": "Java Developer",
             "techs": [
               "Kotlin",
               "Spring Boot",
@@ -62,7 +79,7 @@
               "Angular",
               "TypeScript"
             ],
-            "description": "Developed features with Kotlin, Spring Boot and MySQL for high volumes of credit, debit and billing requests in energy management. Optimized SQL queries through indexing and eliminated N+1 issues in JPA/Hibernate. Built interfaces and forms with Angular and TypeScript integrated with REST APIs and participated in code reviews and architecture discussions."
+            "description": "Developed critical features for an energy-sector billing platform with Kotlin, Spring Boot and MySQL: financial adjustments, invoice data editing, charge reprocessing and bulk archiving, complying with business rules, auditing and traceability, for high volumes of credits and debits. Optimized SQL queries through indexing and eliminated N+1 issues in JPA/Hibernate. Built interfaces and forms with Angular and TypeScript integrated with REST APIs and participated in code reviews and architecture discussions."
           },
           {
             "name": "Top Doc",
@@ -78,10 +95,10 @@
         "visible": true
       },
       {
-        "period": "April 2025 — Aug 2025",
-        "role": "Full Stack Developer",
+        "period": "May 2025 — Aug 2025",
+        "role": "Full Stack Intern",
         "company": "Planet Eco Services",
-        "description": "Development of solutions for monitoring water consumption in reservoirs and condominiums. Creation of microservices in Python (Flask) for report generation using RabbitMQ and Redis, as well as the development of a web dashboard in React and TypeScript for data visualization. I also performed maintenance of queries in Oracle and developed bots for WhatsApp and Telegram.",
+        "description": "Development of solutions for monitoring water consumption in reservoirs and condominiums. Python (Flask) microservices and REST APIs for internal and external integrations, using RabbitMQ and Redis, plus a web dashboard in React and TypeScript for data visualization. Maintained and evolved Python desktop systems, optimized SQL queries (Oracle), built automations with Google Apps Script, APIs for processing XLSX and CSV files, and WhatsApp and Telegram bots. Direct contact with clients to gather requirements.",
         "techs": [
           "Python",
           "Flask",
@@ -89,18 +106,21 @@
           "React",
           "Typescript",
           "Oracle",
-          "Redis"
+          "Redis",
+          "Google Apps Script"
         ],
         "visible": true
       },
       {
         "period": "Jun 2024 — Feb 2025",
-        "role": "Game Developer",
-        "company": "Nosso mar salve os patinhos",
-        "description": "Game developed autonomously in Unity with C#, in this project I worked as a programmer and team leader. The goal of the game is to raise awareness about not polluting the environment.",
+        "role": "Development Team Lead",
+        "company": "UNINOVE — Junior Enterprise",
+        "description": "Led the development team of the educational game \"Nosso Mar, Salve os Patinhos\", which raises awareness about beach pollution and was delivered to Colégio Emílio Rosseu. Coordinated the team and deliveries, gathered requirements with the client, supported technical decisions and built features in Unity 2D and C#. Presented the project at a cultural fair, reaching hundreds of people.",
         "techs": [
           "C#",
-          "Unity"
+          "Unity 2D",
+          "SOLID",
+          "OOP"
         ],
         "visible": false
       }
@@ -121,7 +141,13 @@
     "LOCATION_LABEL": "Location",
     "LOCATION_VALUE": "Brazil 🇧🇷",
     "EXPERIENCE_LABEL": "Experience",
-    "EXPERIENCE_VALUE": "1+ years",
+    "EXPERIENCE_FMT": {
+      "YEAR": "{{n}} year",
+      "YEARS": "{{n}} years",
+      "MONTH": "{{n}} month",
+      "MONTHS": "{{n}} months",
+      "AND": "and"
+    },
     "FOCUS_LABEL": "Focus",
     "FOCUS_VALUE": "Back-End",
     "STATUS_LABEL": "Status",
@@ -146,18 +172,23 @@
     "TIMELINE": [
       {
         "year": "2026 — Present",
-        "title": "Back-End Developer @ SMIT",
-        "description": "Enterprise solutions with Java & Spring Boot"
+        "title": "Java Developer @ Nava (Santander)",
+        "description": "Java application modernization and security: Java 11 to 17 migration and Spring CVE fixes"
+      },
+      {
+        "year": "2025 — 2026",
+        "title": "Java Developer @ SMIT",
+        "description": "Java, Kotlin, Spring Boot - financial and energy sectors (Rede Compras & Bow-e)"
       },
       {
         "year": "2025",
-        "title": "Internship - Full Stack Developer @ Planet Eco Services",
-        "description": "Internship - Web Development, REST APIs, Databases and microservices"
+        "title": "Full Stack Intern @ Planet Eco Services",
+        "description": "Python, Flask, React, RabbitMQ, Redis, Oracle"
       },
       {
         "year": "2024",
-        "title": "Academic Project - Game Developer",
-        "description": "Development of a game in Unity for environmental awareness. Published on Play Store and available on GitHub."
+        "title": "Junior Enterprise - Development Lead @ UNINOVE",
+        "description": "Educational game in Unity & C# led by me and delivered to a school. Published on Play Store."
       },
       {
         "year": "2023",

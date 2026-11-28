@@ -51,8 +51,12 @@
             >
               {{ 'ABOUT.EXPERIENCE_LABEL' | translate }}
             </span>
-            <p class="text-sm font-semibold text-gray-900 dark:text-white mt-1">
-              {{ 'ABOUT.EXPERIENCE_VALUE' | translate }}
+            <p
+              class="text-sm font-semibold text-gray-900 dark:text-white mt-1 flex flex-wrap gap-x-1"
+            >
+              @for (part of experienceParts; track $index) {
+                <span>{{ part.key | translate: { n: part.n } }}</span>
+              }
             </p>
           </div>
           <div class="bg-gray-100 dark:bg-slate-800 rounded-xl p-4">

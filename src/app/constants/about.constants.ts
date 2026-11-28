@@ -44,4 +44,12 @@ export const TIMELINE = [
     titleKey: 'ABOUT.TIMELINE.4.title',
     descKey: 'ABOUT.TIMELINE.4.description',
   },
+  {
+    yearKey: 'ABOUT.TIMELINE.5.year',
+    titleKey: 'ABOUT.TIMELINE.5.title',
+    descKey: 'ABOUT.TIMELINE.5.description',
+  },
 ];
+
+// Início da carreira (primeiro estágio, mai/2025). A experiência exibida é calculada a partir daqui.
+export const CAREER_START = new Date(2025, 4, 1);
