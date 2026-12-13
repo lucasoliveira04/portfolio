@@ -9,6 +9,7 @@ import { FOOTER_NAV_ITEMS, FOOTER_OWNER } from '../../constants/footer.constants
   imports: [TranslateModule],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './footer.html',
+  styleUrl: './footer.scss',
 })
 export class FooterComponent implements OnInit {
   readonly social = SOCIAL_LINKS;

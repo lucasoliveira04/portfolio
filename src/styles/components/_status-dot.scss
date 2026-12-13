@@ -1,0 +1,9 @@
+@layer components {
+  .status-dot {
+    flex-shrink: 0;
+    width: calc(var(--spacing) * 2);
+    height: calc(var(--spacing) * 2);
+    background-color: var(--color-green-500);
+    border-radius: 9999px;
+  }
+}

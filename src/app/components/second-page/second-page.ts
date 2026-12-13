@@ -42,7 +42,7 @@ interface Experience {
   standalone: true,
   imports: [TranslateModule, CommonModule],
   templateUrl: './second-page.html',
-  styleUrl: './second-page.css',
+  styleUrl: './second-page.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('cardEnter', [

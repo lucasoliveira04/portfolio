@@ -1,0 +1,15 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .overline {
+    @include text(xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--color-gray-400);
+
+    @include dark-global {
+      color: var(--color-slate-500);
+    }
+  }
+}

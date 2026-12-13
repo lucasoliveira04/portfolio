@@ -10,6 +10,7 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, TranslateModule, FormsModule],
   templateUrl: './contacts.html',
+  styleUrl: './contacts.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('fadeIn', [
