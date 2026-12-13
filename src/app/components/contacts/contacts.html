@@ -103,7 +103,7 @@
             </label>
             <input
               type="text"
-              [value]="form.name"
+              [value]="form().name"
               (input)="setField('name', $event)"
               [placeholder]="'CONTACT.PLACEHOLDER_NAME' | translate"
               class="field-input"
@@ -115,7 +115,7 @@
             </label>
             <input
               type="email"
-              [value]="form.email"
+              [value]="form().email"
               (input)="setField('email', $event)"
               [placeholder]="'CONTACT.PLACEHOLDER_EMAIL' | translate"
               class="field-input"
@@ -129,7 +129,7 @@
           </label>
           <input
             type="text"
-            [value]="form.subject"
+            [value]="form().subject"
             (input)="setField('subject', $event)"
             [placeholder]="'CONTACT.PLACEHOLDER_SUBJECT' | translate"
             class="field-input"
@@ -142,15 +142,37 @@
           </label>
           <textarea
             rows="5"
-            [value]="form.message"
+            [value]="form().message"
             (input)="setField('message', $event)"
             [placeholder]="'CONTACT.PLACEHOLDER_MESSAGE' | translate"
             class="field-input resize-none"
           ></textarea>
         </div>
 
+        <!-- Honeypot anti-spam: invisível para pessoas, bots costumam preencher -->
+        <input
+          type="text"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          class="absolute -left-[9999px] size-px opacity-0"
+          (input)="setHoneypot($event)"
+        />
+
+        <!-- Error message -->
+        @if (error(); as errorKey) {
+          <div
+            animate.enter="success-enter"
+            role="alert"
+            class="flex items-center gap-3 px-4 py-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-sm font-medium text-red-700 dark:text-red-400"
+          >
+            {{ errorKey | translate }}
+          </div>
+        }
+
         <!-- Success message -->
-        @if (sent) {
+        @if (sent()) {
           <div
             animate.enter="success-enter"
             class="flex items-center gap-3 px-4 py-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl text-sm font-medium text-green-700 dark:text-green-400"
@@ -163,11 +185,11 @@
         <!-- Submit button -->
         <button
           (click)="sendMessage()"
-          [disabled]="sending"
+          [disabled]="sending()"
           class="flex items-center justify-center gap-2 px-7 py-3 bg-blue-600 dark:bg-blue-500 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 dark:hover:bg-blue-600 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
         >
           <app-icon name="paper-plane" class="text-sm" />
-          {{ sending ? ('CONTACT.SENDING' | translate) : ('CONTACT.SEND' | translate) }}
+          {{ sending() ? ('CONTACT.SENDING' | translate) : ('CONTACT.SEND' | translate) }}
         </button>
       </div>
     </div>
