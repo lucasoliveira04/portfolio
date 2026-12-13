@@ -5,7 +5,7 @@ import type { ContactMessage, ContactSendResult, ContactSender } from './contact
 const ENDPOINT = '/api/contact';
 
 /**
- * Envia pela Vercel Function /api/contact (api/contact.ts), que repassa por e-mail via Resend.
+ * Envia pela Vercel Function /api/contact (api/contact.mts), que repassa por e-mail via Resend.
  */
 @Injectable({
   providedIn: 'root',

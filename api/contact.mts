@@ -1,6 +1,10 @@
 /**
  * POST /api/contact — Vercel Function que envia a mensagem do formulário por e-mail via Resend.
  *
+ * Extensão .mts de propósito: força ESM. Com .ts, a Vercel gera `export` (por causa do
+ * "module": "preserve" do tsconfig), mas o package.json não tem "type": "module" e o Node
+ * carregava o arquivo como CommonJS, quebrando com "SyntaxError: Unexpected token 'export'".
+ *
  * Variáveis de ambiente (Vercel → Settings → Environment Variables):
  *   RESEND_API_KEY  obrigatória. Chave da API do Resend (https://resend.com/api-keys).
  *   CONTACT_TO      obrigatória. E-mail que recebe as mensagens.
