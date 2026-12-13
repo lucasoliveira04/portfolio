@@ -1,0 +1,41 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: sp(2);
+    padding: sp(2) sp(4);
+    @include text(sm);
+    font-weight: 500;
+    color: var(--color-gray-700);
+    background-color: var(--color-gray-100);
+    border-radius: var(--radius-lg);
+    cursor: default;
+    transition: all 300ms var(--default-transition-timing-function);
+
+    @include hover {
+      translate: 0 sp(-1);
+      scale: 1.05;
+      box-shadow: var(--shadow-lg);
+    }
+
+    // Variante que acompanha o modo escuro.
+    &--themed {
+      @include dark-global {
+        color: var(--color-slate-300);
+        background-color: var(--color-slate-800);
+      }
+    }
+  }
+
+  .chip__icon {
+    transition: rotate 300ms var(--default-transition-timing-function);
+
+    @media (hover: hover) {
+      .chip:hover & {
+        rotate: 12deg;
+      }
+    }
+  }
+}

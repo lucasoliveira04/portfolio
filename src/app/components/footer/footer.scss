@@ -1,0 +1,69 @@
+@use 'abstracts' as *;
+
+@layer components {
+  .footer__heading {
+    @include text(xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--color-gray-400);
+
+    @include dark {
+      color: var(--color-slate-500);
+    }
+  }
+
+  // Botões quadrados de redes sociais.
+  .footer__social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: sp(9);
+    height: sp(9);
+    @include text(sm);
+    color: var(--color-gray-500);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-lg);
+    transition: all 200ms var(--default-transition-timing-function);
+
+    @include hover {
+      translate: 0 sp(-0.5);
+      color: var(--color-blue-600);
+      background-color: var(--color-blue-50);
+      border-color: var(--color-blue-200);
+    }
+
+    @include dark {
+      color: var(--color-slate-400);
+      background-color: var(--color-slate-800);
+      border-color: var(--color-slate-700);
+
+      @include hover {
+        color: var(--color-blue-400);
+        background-color: alpha(var(--color-blue-900), 20%);
+        border-color: var(--color-blue-800);
+      }
+    }
+  }
+
+  // Links de texto (navegação e contato).
+  .footer__link {
+    width: fit-content;
+    @include text(sm);
+    color: var(--color-gray-500);
+    transition: color 200ms var(--default-transition-timing-function);
+
+    @include hover {
+      color: var(--color-blue-600);
+    }
+
+    @include dark {
+      color: var(--color-slate-400);
+
+      @include hover {
+        color: var(--color-blue-400);
+      }
+    }
+  }
+}

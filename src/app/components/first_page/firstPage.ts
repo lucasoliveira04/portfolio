@@ -12,7 +12,7 @@ import { Subscription } from 'rxjs';
   standalone: true,
   templateUrl: './firstPage.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./firstPage.css', '../../../styles.css'],
+  styleUrl: './firstPage.scss',
 })
 export class FirstPage implements OnInit, OnDestroy {
   readonly imgPerfil = PROFILE.imgPerfil;

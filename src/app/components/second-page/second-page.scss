@@ -1,0 +1,16 @@
+@use 'abstracts' as *;
+
+@layer components {
+  .exp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: sp(1.5);
+    padding: sp(1.5) sp(3);
+    @include text(xs);
+    border: 1px solid;
+    border-radius: var(--radius-lg);
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
+  }
+}

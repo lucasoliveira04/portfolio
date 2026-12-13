@@ -1,0 +1,33 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+@mixin respond-to($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+@mixin dark {
+  :host-context(.dark) & {
+    @content;
+  }
+}
+
+@mixin dark-global {
+  .dark & {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin text($size) {
+  font-size: var(--text-#{$size});
+  line-height: var(--text-#{$size}--line-height);
+}

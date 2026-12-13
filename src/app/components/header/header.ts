@@ -10,7 +10,7 @@ import { LOGO, NAV_ITEMS, VERSIONS, SUPPORTED_LANGUAGES } from '../../constants/
   standalone: true,
   imports: [RouterModule, TranslateModule],
   templateUrl: './header.html',
-  styleUrls: ['./header.css', '../../../styles.css'],
+  styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('slideDown', [

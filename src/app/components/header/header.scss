@@ -1,0 +1,70 @@
+@use 'abstracts' as *;
+
+:host {
+  font-family: var(--default-font-family);
+  line-height: 1.5;
+}
+
+@layer components {
+  .header__lang-select {
+    padding: sp(1) sp(2);
+    @include text(xs);
+    color: var(--color-gray-700);
+    background-color: alpha(var(--color-white), 80%);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(var(--blur-md));
+    transition-property: color, background-color, border-color;
+    transition-duration: 200ms;
+    transition-timing-function: var(--default-transition-timing-function);
+
+    @include respond-to(sm) {
+      padding: sp(1.5) sp(3);
+      @include text(sm);
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--color-blue-500), var(--shadow-sm);
+    }
+
+    @include dark {
+      color: var(--color-slate-200);
+      background-color: alpha(var(--color-slate-800), 80%);
+      border-color: var(--color-slate-600);
+    }
+  }
+
+  .header__theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: sp(7);
+    height: sp(7);
+    background-color: alpha(var(--color-white), 80%);
+    border: 1px solid var(--color-gray-200);
+    border-radius: 9999px;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(var(--blur-md));
+    transition: all 200ms var(--default-transition-timing-function);
+
+    @include respond-to(sm) {
+      width: sp(8);
+      height: sp(8);
+    }
+
+    @include hover {
+      background-color: var(--color-blue-50);
+    }
+
+    @include dark {
+      background-color: alpha(var(--color-slate-800), 80%);
+      border-color: var(--color-slate-600);
+
+      @include hover {
+        background-color: var(--color-slate-700);
+      }
+    }
+  }
+}

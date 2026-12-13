@@ -6,7 +6,7 @@ import { CAREER_START, INTERESTS, SKILLS, TIMELINE } from '../../constants/about
   imports: [TranslateModule],
   templateUrl: './about-me.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './about-me.css',
+  styleUrl: './about-me.scss',
 })
 export class AboutMe {
   interests = INTERESTS.map((i) => ({ ...i, hover: false }));

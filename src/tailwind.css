@@ -1,7 +1,12 @@
-@import '@fortawesome/fontawesome-free/css/all.min.css';
-@import 'tailwindcss';
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) theme(static);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
 
 @theme {
+  /* Fonte das seções (Inter auto-hospedada via @fontsource-variable/inter, ver angular.json) */
+  --font-display: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
   --color-bg-primary: #ffffff;
   --color-bg-secondary: #f9fafb;
   --color-text-primary: #111827;
