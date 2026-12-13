@@ -1,0 +1,272 @@
+@use 'abstracts' as *;
+
+@layer components {
+  // Card clicável da lista de projetos.
+  .project-card {
+    cursor: pointer;
+    transition:
+      translate 300ms var(--default-transition-timing-function),
+      box-shadow 300ms var(--default-transition-timing-function),
+      border-color 300ms var(--default-transition-timing-function);
+
+    @include hover {
+      translate: 0 sp(-1);
+      border-color: var(--color-blue-200);
+      box-shadow: var(--shadow-lg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-blue-500);
+      outline-offset: 2px;
+    }
+
+    @include dark {
+      @include hover {
+        border-color: var(--color-blue-800);
+      }
+    }
+  }
+
+  // Selo "Em construção".
+  .project-status {
+    display: inline-flex;
+    align-items: center;
+    padding: sp(0.5) sp(2.5);
+    @include text(xs);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-amber-700);
+    background-color: var(--color-amber-50);
+    border: 1px solid var(--color-amber-200);
+    border-radius: 9999px;
+
+    @include dark {
+      color: var(--color-amber-300);
+      background-color: rgb(120 53 15 / 0.3);
+      border-color: rgb(180 83 9 / 0.5);
+    }
+  }
+
+  // Destaque de "Meu papel" no modal.
+  .project-role {
+    margin-top: sp(4);
+    padding: sp(3) sp(4);
+    background-color: var(--color-blue-50);
+    border-left: 3px solid var(--color-blue-600);
+    border-radius: var(--radius-lg);
+
+    @include dark {
+      background-color: rgb(30 58 138 / 0.25);
+      border-color: var(--color-blue-500);
+    }
+  }
+
+  .project-tag {
+    padding: sp(1) sp(2);
+    @include text(xs);
+    color: var(--color-gray-600);
+    background-color: var(--color-gray-100);
+    border-radius: var(--radius-md);
+
+    &--small {
+      padding: sp(0.5) sp(2);
+    }
+
+    @include dark {
+      color: var(--color-slate-300);
+      background-color: var(--color-slate-700);
+    }
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: sp(2);
+    padding: sp(2) sp(4);
+    @include text(sm);
+    font-weight: 500;
+    border: 1px solid;
+    border-radius: var(--radius-lg);
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--default-transition-duration);
+
+    &--neutral {
+      color: var(--color-gray-700);
+      background-color: var(--color-gray-50);
+      border-color: var(--color-gray-200);
+
+      @include hover {
+        background-color: var(--color-gray-100);
+      }
+
+      @include dark {
+        color: var(--color-slate-200);
+        background-color: var(--color-slate-700);
+        border-color: var(--color-slate-600);
+
+        @include hover {
+          background-color: var(--color-slate-600);
+        }
+      }
+    }
+
+    &--primary {
+      color: var(--color-white);
+      background-color: var(--color-blue-600);
+      border-color: var(--color-blue-600);
+
+      @include hover {
+        background-color: var(--color-blue-700);
+      }
+    }
+  }
+
+  // Modal de detalhes (<dialog> nativo: Esc e foco já vêm do navegador).
+  .project-dialog {
+    width: 100%;
+    max-width: min(42rem, calc(100vw - #{sp(8)}));
+    max-height: calc(100dvh - #{sp(8)});
+    margin: auto;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+    // O foco vai para o próprio <dialog> ao abrir; o contorno não ajuda aqui.
+    outline: none;
+
+    &[open] {
+      animation: dialog-rise 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &::backdrop {
+      background-color: rgb(15 23 42 / 0.6);
+      backdrop-filter: blur(4px);
+    }
+  }
+
+  .project-dialog__panel {
+    max-height: calc(100dvh - #{sp(8)});
+    overflow-y: auto;
+    padding: sp(6);
+    font-family: var(--font-display);
+
+    @include respond-to(sm) {
+      padding: sp(8);
+    }
+  }
+
+  .project-dialog__close {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: sp(8);
+    height: sp(8);
+    color: var(--color-gray-500);
+    border: 1px solid var(--color-gray-200);
+    border-radius: 9999px;
+    transition: background-color var(--default-transition-duration);
+
+    @include hover {
+      background-color: var(--color-gray-100);
+    }
+
+    @include dark {
+      color: var(--color-slate-400);
+      border-color: var(--color-slate-600);
+
+      @include hover {
+        background-color: var(--color-slate-700);
+      }
+    }
+  }
+
+  // Linha do tempo das versões.
+  .project-versions {
+    display: flex;
+    flex-direction: column;
+    gap: sp(4);
+    padding-left: sp(5);
+    border-left: 2px solid var(--color-blue-100);
+
+    @include dark {
+      border-color: var(--color-slate-700);
+    }
+  }
+
+  .project-version {
+    position: relative;
+    padding: sp(4);
+    background-color: var(--color-gray-50);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-xl);
+
+    // Ponto na linha do tempo.
+    &::before {
+      content: '';
+      position: absolute;
+      top: sp(5);
+      left: calc(#{sp(-6)} - 1px);
+      width: sp(2.5);
+      height: sp(2.5);
+      background-color: var(--color-blue-300);
+      border-radius: 9999px;
+    }
+
+    &--current {
+      background-color: var(--color-blue-50);
+      border-color: var(--color-blue-100);
+
+      &::before {
+        background-color: var(--color-blue-600);
+      }
+    }
+
+    @include dark {
+      background-color: rgb(51 65 85 / 0.4);
+      border-color: var(--color-slate-700);
+
+      &.project-version--current {
+        background-color: rgb(30 58 138 / 0.25);
+        border-color: var(--color-blue-900);
+
+        &::before {
+          background-color: var(--color-blue-500);
+        }
+      }
+    }
+  }
+
+  .project-version__label {
+    @include text(sm);
+    font-weight: 700;
+    color: var(--color-gray-900);
+
+    @include dark {
+      color: var(--color-white);
+    }
+  }
+
+  .project-version__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: sp(1.5);
+    padding: sp(0.5) sp(2);
+    @include text(xs);
+    font-weight: 600;
+    color: var(--color-green-700);
+    background-color: var(--color-green-50);
+    border-radius: 9999px;
+
+    @include dark {
+      color: var(--color-green-400);
+      background-color: rgb(20 83 45 / 0.3);
+    }
+  }
+}
+
+@keyframes dialog-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}

@@ -7,6 +7,7 @@
     "HOME": "Home",
     "ABOUT": "Sobre mí",
     "EXPERIENCE": "Experiencia",
+    "PROJECTS": "Proyectos",
     "CONTACT": "Contacto"
   },
   "PROFILE": {
@@ -130,6 +131,57 @@
       "PROJECTS": "Proyectos entregados",
       "TECHNOLOGIES": "Tecnologías dominadas",
       "COMMITMENT": "Compromiso"
+    }
+  },
+  "PROJECTS": {
+    "LABEL": "Creaciones",
+    "TITLE": "Proyectos",
+    "SUBTITLE": "Lo que he construido y cómo evolucionó cada proyecto",
+    "OPEN": "Ver detalles",
+    "CLOSE": "Cerrar",
+    "REPOSITORY": "Repositorio",
+    "LINKS": {
+      "SITE": "Ver sitio",
+      "GAME": "Jugar",
+      "VIDEO": "Gameplay"
+    },
+    "VERSIONS": "Versiones",
+    "VERSIONS_COUNT": "{{n}} versiones",
+    "VERSIONS_ONE": "1 versión",
+    "CURRENT": "Actual",
+    "IN_PROGRESS": "En construcción",
+    "ROLE": "Mi rol",
+    "VISIT": "Abrir versión",
+    "SOURCE": "Código",
+    "ITEMS": {
+      "PORTFOLIO": {
+        "NAME": "Portafolio personal",
+        "SUMMARY": "Este sitio: mi vitrina, reescrita en cada etapa de mi carrera desde 2024.",
+        "DESCRIPTION": "Sitio personal donde reúno mi trayectoria, experiencia y formas de contacto. Empezó en 2024 como un proyecto para aprender React y fue reescrito en cada nueva etapa, hasta la versión actual en Angular, con traducción, modo oscuro y envío de correos mediante una función serverless en Vercel. Las versiones anteriores siguen en línea para mostrar la evolución.",
+        "VERSIONS": {
+          "V2": "Migración completa a Angular, con componentes standalone y signals. Nuevo diseño con Tailwind CSS y modo oscuro, traducción al portugués y al inglés, línea de tiempo de experiencia y un formulario de contacto que envía correos con Resend en una función serverless.",
+          "V1_2": "Rediseño con un hero en la primera página y menú hamburguesa en móvil. Incorporó traducción al portugués y al inglés, proyectos con filtro, envío de feedback y contacto por correo, y currículum en el idioma del visitante. La última versión en React.",
+          "V1_1": "Reescritura completa con React 19 y Tailwind CSS: nuevo diseño con header y footer, carrusel de proyectos, feedback con estrellas, sección de skills animada con Motion y currículum descargable.",
+          "V1_0": "Primera versión, hecha para aprender React: una página en React 18 y CSS puro con presentación, proyectos y un mural de feedback."
+        }
+      },
+      "JUST": {
+        "NAME": "Just",
+        "SUMMARY": "Red social que estoy desarrollando. En beta, aún no publicada.",
+        "DESCRIPTION": "Just es una red social que estoy construyendo desde cero, del back end al front end, con autenticación, feed de posts y búsqueda de usuarios y perfiles. El proyecto está en beta y aún no se ha publicado.",
+        "VERSIONS": {
+          "BETA": "Beta en desarrollo: ya es posible publicar posts. La primera versión pública aún está por llegar."
+        }
+      },
+      "NOSSO_MAR": {
+        "NAME": "Nosso Mar: Salve os Patinhos",
+        "SUMMARY": "Juego educativo sobre la contaminación de las playas, hecho para una escuela por la Empresa Júnior de UNINOVE.",
+        "DESCRIPTION": "Juego 2D en el que el jugador protege el océano y debe rescatar 20 patitos de goma esparcidos por la playa, aprendiendo sobre la contaminación en el camino. Inspirado en el caso real de 1992, cuando un barco derramó 28 mil patitos de goma en el Pacífico. Desarrollado por la Empresa Júnior de UNINOVE para el Colégio Emílio de Rousseau, que usa el juego como recurso didáctico, y presentado en una feria cultural.",
+        "ROLE": "Lideré el equipo de desarrollo: coordiné las entregas, levanté los requisitos con la escuela, apoyé las decisiones técnicas y desarrollé funcionalidades en Unity y C#.",
+        "VERSIONS": {
+          "V1_0": "Versión completa del juego: movimiento libre por el mapa, diálogos y captura de patitos, animaciones del jugador y de los patos, y guardado de la posición y de la cantidad de patitos rescatados. Publicada en itch.io y como APK para Android."
+        }
+      }
     }
   },
   "ABOUT": {

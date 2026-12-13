@@ -7,6 +7,7 @@
     "HOME": "Home",
     "ABOUT": "Sobre",
     "EXPERIENCE": "Experiência",
+    "PROJECTS": "Projetos",
     "CONTACT": "Contato"
   },
   "PROFILE": {
@@ -140,6 +141,57 @@
       "PROJECTS": "Projetos entregues",
       "TECHNOLOGIES": "Tecnologias dominadas",
       "COMMITMENT": "Comprometimento"
+    }
+  },
+  "PROJECTS": {
+    "LABEL": "Construções",
+    "TITLE": "Projetos",
+    "SUBTITLE": "O que construí e como cada projeto evoluiu",
+    "OPEN": "Ver detalhes",
+    "CLOSE": "Fechar",
+    "REPOSITORY": "Repositório",
+    "LINKS": {
+      "SITE": "Ver site",
+      "GAME": "Jogar",
+      "VIDEO": "Gameplay"
+    },
+    "VERSIONS": "Versões",
+    "VERSIONS_COUNT": "{{n}} versões",
+    "VERSIONS_ONE": "1 versão",
+    "CURRENT": "Atual",
+    "IN_PROGRESS": "Em construção",
+    "ROLE": "Meu papel",
+    "VISIT": "Abrir versão",
+    "SOURCE": "Código",
+    "ITEMS": {
+      "PORTFOLIO": {
+        "NAME": "Portfólio pessoal",
+        "SUMMARY": "Este site: minha vitrine, reescrita a cada fase da carreira desde 2024.",
+        "DESCRIPTION": "Site pessoal onde reúno minha trajetória, experiências e formas de contato. Começou em 2024 como um projeto para aprender React e foi reescrito a cada nova fase, até a versão atual em Angular, com tradução, modo escuro e envio de e-mail por uma função serverless na Vercel. As versões antigas continuam no ar, para mostrar a evolução.",
+        "VERSIONS": {
+          "V2": "Migração completa para Angular, com componentes standalone e signals. Novo visual com Tailwind CSS e modo escuro, tradução em português e inglês, linha do tempo de experiências e formulário de contato que envia e-mail pela Resend em uma função serverless.",
+          "V1_2": "Redesign com hero na primeira página e menu hambúrguer no mobile. Ganhou tradução em português e inglês, projetos com filtro, envio de feedback e contato por e-mail e currículo no idioma do visitante. Última versão em React.",
+          "V1_1": "Reescrita completa com React 19 e Tailwind CSS: novo layout com header e rodapé, carrossel de projetos, feedback com estrelas, seção de skills animada com Motion e currículo para download.",
+          "V1_0": "Primeira versão, feita para aprender React: uma página em React 18 e CSS puro com apresentação, projetos e um mural de feedback."
+        }
+      },
+      "JUST": {
+        "NAME": "Just",
+        "SUMMARY": "Rede social que estou desenvolvendo. Em beta, ainda não publicada.",
+        "DESCRIPTION": "Just é uma rede social que estou construindo do zero, do back-end ao front-end, com autenticação, feed de posts e busca de usuários e perfis. O projeto está em beta e ainda não foi publicado.",
+        "VERSIONS": {
+          "BETA": "Beta em desenvolvimento: já é possível publicar posts. A primeira versão pública ainda está por vir."
+        }
+      },
+      "NOSSO_MAR": {
+        "NAME": "Nosso Mar: Salve os Patinhos",
+        "SUMMARY": "Jogo educativo sobre a poluição nas praias, feito para uma escola pela Empresa Júnior da UNINOVE.",
+        "DESCRIPTION": "Jogo 2D em que o jogador protege o oceano e precisa resgatar 20 patinhos de borracha espalhados pela praia, aprendendo sobre poluição ao longo do caminho. Inspirado no caso real de 1992, quando um navio derrubou 28 mil patinhos de borracha no Pacífico. Desenvolvido pela Empresa Júnior da UNINOVE para o Colégio Emílio de Rousseau, que usa o jogo como recurso didático, e apresentado em uma feira cultural.",
+        "ROLE": "Liderei a equipe de desenvolvimento: coordenei as entregas, levantei os requisitos com a escola, apoiei as decisões técnicas e desenvolvi funcionalidades em Unity e C#.",
+        "VERSIONS": {
+          "V1_0": "Versão completa do jogo: movimentação livre pelo mapa, diálogos e captura de patinhos, animações do jogador e dos patos e salvamento da posição e da quantidade de patinhos resgatados. Publicada no itch.io e como APK para Android."
+        }
+      }
     }
   },
   "ABOUT": {
