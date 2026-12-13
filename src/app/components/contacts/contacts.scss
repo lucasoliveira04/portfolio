@@ -38,3 +38,15 @@
     }
   }
 }
+
+// Mensagem de sucesso (animate.enter no template)
+.success-enter {
+  animation: success-fade 250ms ease;
+}
+
+@keyframes success-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

@@ -39,7 +39,7 @@
           <div class="w-full md:w-[45%]" [class.md:text-right]="i % 2 === 0">
             @if (visibleCards.has(i)) {
               <div
-                @cardEnter
+                animate.enter="card-enter"
                 [style.animation-delay]="i * 80 + 'ms'"
                 class="card p-6 hover:shadow-md dark:hover:shadow-slate-700/50 transition-shadow duration-300"
               >
@@ -151,7 +151,7 @@
                   </button>
 
                   @if (expandedClients === i) {
-                    <div @clientsExpand class="mt-4 flex flex-col gap-3">
+                    <div animate.enter="clients-enter" animate.leave="clients-leave" class="mt-4 flex flex-col gap-3">
                       @for (client of exp.clients; track client.name) {
                         <div
                           class="border border-blue-50 dark:border-slate-700 bg-blue-50/40 dark:bg-slate-700/50 rounded-xl p-4 text-left"

@@ -1,13 +1,15 @@
-export const INTERESTS = [
-  { label: 'API Design', icon: 'fas fa-plug', hover: false },
-  { label: 'System Design', icon: 'fas fa-microchip', hover: false },
-  { label: 'LeetCode & Code Challenges', icon: 'fas fa-code', hover: false },
-  { label: 'DevOps', icon: 'fab fa-docker', hover: false },
-  { label: 'Databases', icon: 'fas fa-database', hover: false },
-  { label: 'Clean Code', icon: 'fas fa-book', hover: false },
-  { label: 'SOLID', icon: 'fas fa-layer-group', hover: false },
-  { label: 'Design Patterns', icon: 'fas fa-shapes', hover: false },
-  { label: 'Open Source', icon: 'fas fa-code-branch', hover: false },
+import type { IconName } from '../components/icon/icons';
+
+export const INTERESTS: { label: string; icon: IconName; hover: boolean }[] = [
+  { label: 'API Design', icon: 'plug', hover: false },
+  { label: 'System Design', icon: 'microchip', hover: false },
+  { label: 'LeetCode & Code Challenges', icon: 'code', hover: false },
+  { label: 'DevOps', icon: 'docker', hover: false },
+  { label: 'Databases', icon: 'database', hover: false },
+  { label: 'Clean Code', icon: 'book', hover: false },
+  { label: 'SOLID', icon: 'layer-group', hover: false },
+  { label: 'Design Patterns', icon: 'shapes', hover: false },
+  { label: 'Open Source', icon: 'code-branch', hover: false },
 ];
 
 export const SKILLS = [

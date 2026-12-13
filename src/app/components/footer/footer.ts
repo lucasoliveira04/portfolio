@@ -1,12 +1,13 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Icon } from '../icon/icon';
 import { SOCIAL_LINKS } from '../../constants/social.constants';
 import { FOOTER_NAV_ITEMS, FOOTER_OWNER } from '../../constants/footer.constants';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslateModule, Icon],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './footer.html',
   styleUrl: './footer.scss',

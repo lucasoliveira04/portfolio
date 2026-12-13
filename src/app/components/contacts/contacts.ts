@@ -2,24 +2,16 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { SOCIAL_LINKS } from '../../constants/social.constants';
-import { trigger, transition, style, animate } from '@angular/animations';
-import { FormsModule } from '@angular/forms';
+import { Icon } from '../icon/icon';
+import type { IconName } from '../icon/icons';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, TranslateModule, FormsModule],
+  imports: [CommonModule, TranslateModule, Icon],
   templateUrl: './contacts.html',
   styleUrl: './contacts.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  animations: [
-    trigger('fadeIn', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(-6px)' }),
-        animate('250ms ease', style({ opacity: 1, transform: 'translateY(0)' })),
-      ]),
-    ]),
-  ],
 })
 export class ContactComponent {
   sending = false;
@@ -27,29 +19,33 @@ export class ContactComponent {
 
   form = { name: '', email: '', subject: '', message: '' };
 
-  contactLinks = [
+  contactLinks: { label: string; value: string; href: string; icon: IconName; external: boolean }[] = [
     {
       label: 'Email',
       value: SOCIAL_LINKS.email,
       href: `mailto:${SOCIAL_LINKS.email}`,
-      icon: 'fas fa-envelope',
+      icon: 'envelope',
       external: false,
     },
     {
       label: 'LinkedIn',
       value: `linkedin.com/in/${SOCIAL_LINKS.user_linkedin}`,
       href: `${SOCIAL_LINKS.linkedin}`,
-      icon: 'fab fa-linkedin',
+      icon: 'linkedin',
       external: true,
     },
     {
       label: 'GitHub',
       value: `github.com/${SOCIAL_LINKS.user_github}`,
       href: `${SOCIAL_LINKS.github}`,
-      icon: 'fab fa-github',
+      icon: 'github',
       external: true,
     },
   ];
+
+  setField(field: keyof typeof this.form, event: Event): void {
+    this.form[field] = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
+  }
 
   sendMessage(): void {
     const { name, email, message } = this.form;

@@ -8,14 +8,6 @@
   "newProjectRoot": "projects",
   "projects": {
     "portfolio": {
-      "i18n": {
-        "sourceLocale": "en",
-        "locales": {
-          "en-US": "src/app/assets/i18n/en.json",
-          "pt-BR": "src/app/assets/i18n/pt.json",
-          "es": "src/app/assets/i18n/es.json"
-        }
-      },
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -39,20 +31,15 @@
               }
             ],
             "styles": [
-              "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
               "node_modules/@fontsource-variable/inter/index.css",
               "src/tailwind.css",
               "src/styles.scss"
             ],
             "stylePreprocessorOptions": {
               "includePaths": ["src/styles"]
-            },
-            "polyfills": ["@angular/localize/init"]
+            }
           },
           "configurations": {
-            "en-US": {
-              "localize": ["en-US"]
-            },
             "production": {
               "budgets": [
                 {
@@ -84,9 +71,6 @@
             },
             "development": {
               "buildTarget": "portfolio:build:development"
-            },
-            "en-US": {
-              "buildTarget": "portfolio:build:en-US"
             }
           },
           "defaultConfiguration": "development"

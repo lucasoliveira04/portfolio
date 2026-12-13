@@ -86,9 +86,7 @@
               [style.color]="interest.hover ? 'white' : ''"
               class="chip chip--themed"
             >
-              <i
-                [class]="interest.icon + ' chip__icon text-base'"
-              ></i>
+              <app-icon [name]="interest.icon" class="chip__icon text-base" />
               {{ interest.label }}
             </span>
           }

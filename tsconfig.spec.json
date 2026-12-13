@@ -6,8 +6,7 @@
     "outDir": "./out-tsc/spec",
     "rootDir": "./src",
     "types": [
-      "vitest/globals",
-      "@angular/localize"
+      "vitest/globals"
     ]
   },
   "include": ["src/**/*.d.ts", "src/**/*.spec.ts"]

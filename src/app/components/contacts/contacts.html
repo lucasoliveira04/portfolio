@@ -54,7 +54,7 @@
               <div
                 class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-800 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-all duration-200"
               >
-                <i [class]="link.icon"></i>
+                <app-icon [name]="link.icon" />
               </div>
               <div class="flex-1 min-w-0">
                 <div class="text-sm font-semibold text-gray-800 dark:text-slate-200">
@@ -103,7 +103,8 @@
             </label>
             <input
               type="text"
-              [(ngModel)]="form.name"
+              [value]="form.name"
+              (input)="setField('name', $event)"
               [placeholder]="'CONTACT.PLACEHOLDER_NAME' | translate"
               class="field-input"
             />
@@ -114,7 +115,8 @@
             </label>
             <input
               type="email"
-              [(ngModel)]="form.email"
+              [value]="form.email"
+              (input)="setField('email', $event)"
               [placeholder]="'CONTACT.PLACEHOLDER_EMAIL' | translate"
               class="field-input"
             />
@@ -127,7 +129,8 @@
           </label>
           <input
             type="text"
-            [(ngModel)]="form.subject"
+            [value]="form.subject"
+            (input)="setField('subject', $event)"
             [placeholder]="'CONTACT.PLACEHOLDER_SUBJECT' | translate"
             class="field-input"
           />
@@ -139,7 +142,8 @@
           </label>
           <textarea
             rows="5"
-            [(ngModel)]="form.message"
+            [value]="form.message"
+            (input)="setField('message', $event)"
             [placeholder]="'CONTACT.PLACEHOLDER_MESSAGE' | translate"
             class="field-input resize-none"
           ></textarea>
@@ -148,7 +152,7 @@
         <!-- Success message -->
         @if (sent) {
           <div
-            @fadeIn
+            animate.enter="success-enter"
             class="flex items-center gap-3 px-4 py-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl text-sm font-medium text-green-700 dark:text-green-400"
           >
             <span class="status-dot"></span>
@@ -162,7 +166,7 @@
           [disabled]="sending"
           class="flex items-center justify-center gap-2 px-7 py-3 bg-blue-600 dark:bg-blue-500 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 dark:hover:bg-blue-600 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
         >
-          <i class="fas fa-paper-plane text-sm"></i>
+          <app-icon name="paper-plane" class="text-sm" />
           {{ sending ? ('CONTACT.SENDING' | translate) : ('CONTACT.SEND' | translate) }}
         </button>
       </div>
