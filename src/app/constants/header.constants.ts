@@ -7,7 +7,8 @@ export const NAV_ITEMS = [
   { id: 1, label: 'NAV.HOME', fragment: 'home' },
   { id: 2, label: 'NAV.ABOUT', fragment: 'about' },
   { id: 3, label: 'NAV.EXPERIENCE', fragment: 'experience' },
-  { id: 4, label: 'NAV.CONTACT', fragment: 'contact' },
+  { id: 4, label: 'NAV.PROJECTS', fragment: 'projects' },
+  { id: 5, label: 'NAV.CONTACT', fragment: 'contact' },
 ] as const;
 
 export const VERSIONS = [
