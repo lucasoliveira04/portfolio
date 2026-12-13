@@ -1,6 +1,7 @@
 @if (headerService.isVisible()) {
   <header
-    @slideDown
+    animate.enter="header-enter"
+    animate.leave="header-leave"
     class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-white/70 dark:bg-slate-900/80 border-b border-gray-200 dark:border-slate-700 transition-colors duration-300"
   >
     <div
