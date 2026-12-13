@@ -7,7 +7,7 @@ export const RESUME_URLS: Record<string, string> = {
   pt: '/resume/Curriculo.pdf',
 };
 export const PROFILE = {
-  imgPerfil: 'img/eu/eu_pessoa_real.png',
+  imgPerfil: 'img/eu/eu_pessoa_real.webp',
   resumeUrl: 'https://example.com/resume',
 } as const;
 
@@ -15,35 +15,35 @@ export const SOCIAL_ITEMS = [
   {
     label: 'LinkedIn',
     href: SOCIAL_LINKS.linkedin,
-    icon: 'fab fa-linkedin',
+    icon: 'linkedin',
     ariaLabel: 'LinkedIn',
   },
   {
     label: 'GitHub',
     href: SOCIAL_LINKS.github,
-    icon: 'fab fa-github',
+    icon: 'github',
     ariaLabel: 'GitHub',
   },
   {
     label: 'Email',
     href: `mailto:${SOCIAL_LINKS.email}`,
-    icon: 'fas fa-envelope',
+    icon: 'envelope',
     ariaLabel: 'Email',
   },
   {
     label: 'WhatsApp',
     href: `https://wa.me/${SOCIAL_LINKS.whatsapp}`,
-    icon: 'fab fa-whatsapp',
+    icon: 'whatsapp',
     ariaLabel: 'WhatsApp',
   },
 ] as const;
 
 export const STACK_ITEMS = [
-  { name: 'Java', icon: 'devicon-java-plain', color: '#007396' },
-  { name: 'Spring Boot', icon: 'devicon-spring-plain', color: '#99d98c' },
-  { name: 'Kotlin', icon: 'devicon-kotlin-plain', color: '#0095D5' },
-  { name: 'Angular', icon: 'devicon-angularjs-plain', color: '#DD0031' },
-  // { name: 'JavaScript', icon: 'devicon-javascript-plain', color: '#F0DB4F' },
-  // { name: 'TypeScript', icon: 'devicon-typescript-plain', color: '#3178C6' },
-  //{ name: 'Docker', icon: 'devicon-docker-plain', color: '#2496ED' },
+  { name: 'Java', icon: 'java', color: '#007396' },
+  { name: 'Spring Boot', icon: 'spring', color: '#99d98c' },
+  { name: 'Kotlin', icon: 'kotlin', color: '#0095D5' },
+  { name: 'Angular', icon: 'angular', color: '#DD0031' },
+  // { name: 'JavaScript', icon: 'javascript', color: '#F0DB4F' },
+  // { name: 'TypeScript', icon: 'typescript', color: '#3178C6' },
+  //{ name: 'Docker', icon: 'docker', color: '#2496ED' },
 ] as const;

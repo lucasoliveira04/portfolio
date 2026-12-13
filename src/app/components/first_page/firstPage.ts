@@ -2,17 +2,18 @@ import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } f
 import { Header } from '../header/header';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StackItem } from '../stack-item/stack-item';
+import { Icon } from '../icon/icon';
 import { HeaderService } from '../../services/header/header.service';
 import { PROFILE, SOCIAL_ITEMS, STACK_ITEMS, RESUME_URLS } from '../../constants/profile.constants';
 import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'first-page',
-  imports: [Header, TranslateModule, StackItem],
+  imports: [Header, TranslateModule, StackItem, Icon],
   standalone: true,
   templateUrl: './firstPage.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./firstPage.css', '../../../styles.css'],
+  styleUrl: './firstPage.scss',
 })
 export class FirstPage implements OnInit, OnDestroy {
   readonly imgPerfil = PROFILE.imgPerfil;

@@ -1,0 +1,7 @@
+@function sp($steps) {
+  @return calc(var(--spacing) * #{$steps});
+}
+
+@function alpha($color, $amount) {
+  @return color-mix(in oklab, #{$color} #{$amount}, transparent);
+}

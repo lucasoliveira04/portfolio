@@ -2,7 +2,6 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { HeaderService } from '../../services/header/header.service';
-import { trigger, transition, style, animate } from '@angular/animations';
 import { LOGO, NAV_ITEMS, VERSIONS, SUPPORTED_LANGUAGES } from '../../constants/header.constants';
 
 @Component({
@@ -10,25 +9,8 @@ import { LOGO, NAV_ITEMS, VERSIONS, SUPPORTED_LANGUAGES } from '../../constants/
   standalone: true,
   imports: [RouterModule, TranslateModule],
   templateUrl: './header.html',
-  styleUrls: ['./header.css', '../../../styles.css'],
+  styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  animations: [
-    trigger('slideDown', [
-      transition(':enter', [
-        style({ transform: 'translateY(-100%)', opacity: 0 }),
-        animate(
-          '300ms cubic-bezier(0.4, 0, 0.2, 1)',
-          style({ transform: 'translateY(0)', opacity: 1 }),
-        ),
-      ]),
-      transition(':leave', [
-        animate(
-          '200ms cubic-bezier(0.4, 0, 0.2, 1)',
-          style({ transform: 'translateY(-100%)', opacity: 0 }),
-        ),
-      ]),
-    ]),
-  ],
 })
 export class Header {
   constructor(

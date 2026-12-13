@@ -7,6 +7,6 @@ import { RouterModule } from '@angular/router';
   standalone: true,
   templateUrl: './notfound.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./notfound.css', '../../../styles.css'],
+  styleUrl: './notfound.scss',
 })
 export class Notfound {}

@@ -1,0 +1,8 @@
+// Estilos globais: só o que se repete entre componentes.
+// Layout, espaçamento e ajustes pontuais ficam nos templates, com Tailwind.
+@use 'components/section';
+@use 'components/blob';
+@use 'components/card';
+@use 'components/chip';
+@use 'components/status-dot';
+@use 'components/overline';

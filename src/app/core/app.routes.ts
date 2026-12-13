@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { Notfound } from '../pages/notfound/notfound';
 import { Home } from '../pages/home/home';
 
 export const routes: Routes = [
@@ -7,6 +6,7 @@ export const routes: Routes = [
     path: '',
     component: Home,
   },
-  { path: '404', component: Notfound },
+  // A 404 só é baixada quando alguém cai numa rota inexistente.
+  { path: '404', loadComponent: () => import('../pages/notfound/notfound').then((m) => m.Notfound) },
   { path: '**', redirectTo: '404' },
 ];

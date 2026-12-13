@@ -1,5 +1,5 @@
 <footer
-  class="w-full bg-gray-50 dark:bg-slate-950 border-t border-gray-200 dark:border-slate-800 font-[Inter] transition-colors duration-300"
+  class="w-full bg-gray-50 dark:bg-slate-950 border-t border-gray-200 dark:border-slate-800 font-display transition-colors duration-300"
 >
   <div class="max-w-7xl mx-auto px-8 md:px-20 pt-12 pb-8">
 
@@ -20,38 +20,38 @@
             [href]="social.github"
             target="_blank"
             aria-label="GitHub"
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 hover:-translate-y-0.5 transition-all duration-200 text-sm"
+            class="footer__social"
           >
-            <i class="fab fa-github"></i>
+            <app-icon name="github" />
           </a>
           <a
             [href]="social.linkedin"
             target="_blank"
             aria-label="LinkedIn"
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 hover:-translate-y-0.5 transition-all duration-200 text-sm"
+            class="footer__social"
           >
-            <i class="fab fa-linkedin"></i>
+            <app-icon name="linkedin" />
           </a>
           <a
             [href]="'mailto:' + social.email"
             aria-label="Email"
-            class="w-9 h-9 rounded-lg flex items-center justify-center bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 hover:-translate-y-0.5 transition-all duration-200 text-sm"
+            class="footer__social"
           >
-            <i class="fas fa-envelope"></i>
+            <app-icon name="envelope" />
           </a>
         </div>
       </div>
 
       <!-- Navigation -->
       <div class="flex flex-col gap-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
+        <span class="footer__heading">
           {{ 'FOOTER.NAV_TITLE' | translate }}
         </span>
         <div class="flex flex-col gap-2.5">
           @for (item of navItems; track item.fragment) {
             <a
               (click)="scrollToSection(item.fragment)"
-              class="text-sm text-gray-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 w-fit cursor-pointer"
+              class="footer__link cursor-pointer"
             >
               {{ item.labelKey | translate }}
             </a>
@@ -61,39 +61,39 @@
 
       <!-- Contact -->
       <div class="flex flex-col gap-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
+        <span class="footer__heading">
           {{ 'FOOTER.CONTACT_TITLE' | translate }}
         </span>
         <div class="flex flex-col gap-2.5">
           <a
             [href]="'mailto:' + social.email"
-            class="text-sm text-gray-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 w-fit"
+            class="footer__link"
           >
-            <i class="fas fa-envelope mr-2"></i>
+            <app-icon name="envelope" class="mr-2" />
             {{ social.display.email }}
           </a>
           <a
             [href]="social.linkedin"
             target="_blank"
-            class="text-sm text-gray-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 w-fit"
+            class="footer__link"
           >
-            <i class="fab fa-linkedin mr-2"></i>
+            <app-icon name="linkedin" class="mr-2" />
             {{ social.display.linkedin }}
           </a>
           <a
             [href]="social.github"
             target="_blank"
-            class="text-sm text-gray-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 w-fit"
+            class="footer__link"
           >
-            <i class="fab fa-github mr-2"></i>
+            <app-icon name="github" class="mr-2" />
             {{ social.display.github }}
           </a>
           <a
             [href]="whatsappUrl"
             target="_blank"
-            class="text-sm text-gray-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 w-fit"
+            class="footer__link"
           >
-            <i class="fab fa-whatsapp mr-2"></i>
+            <app-icon name="whatsapp" class="mr-2" />
             {{ social.display.whatsapp }}
           </a>
         </div>
@@ -113,7 +113,7 @@
       <div
         class="flex items-center gap-2 text-xs text-gray-400 dark:text-slate-500 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 px-3 py-1.5 rounded-full"
       >
-        <span class="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span>
+        <span class="status-dot size-1.5"></span>
         {{ 'FOOTER.STATUS' | translate }}
       </div>
     </div>

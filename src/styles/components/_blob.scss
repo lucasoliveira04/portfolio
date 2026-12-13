@@ -1,0 +1,8 @@
+@layer components {
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(var(--blur-3xl));
+    pointer-events: none;
+  }
+}

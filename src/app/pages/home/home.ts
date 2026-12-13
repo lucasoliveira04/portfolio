@@ -12,7 +12,7 @@ import { FooterComponent } from '../../components/footer/footer';
   standalone: true,
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './home.css',
+  styleUrl: './home.scss',
 })
 export class Home implements OnInit {
   constructor(private headerService: HeaderService) {}

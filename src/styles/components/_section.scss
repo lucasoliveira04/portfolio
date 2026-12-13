@@ -1,0 +1,60 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: var(--font-display); 
+    background-color: var(--color-white);
+    transition: background-color 300ms var(--default-transition-timing-function);
+
+    @include dark-global {
+      background-color: var(--color-slate-900);
+    }
+  }
+
+  .section-heading {
+    margin-bottom: sp(16);
+    text-align: center;
+  }
+
+  .section-heading__label {
+    @include text(sm);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-blue-600);
+
+    @include dark-global {
+      color: var(--color-blue-400);
+    }
+  }
+
+  .section-heading__title {
+    margin-top: sp(3);
+    @include text(4xl);
+    font-weight: 700;
+    color: var(--color-gray-900);
+
+    @include respond-to(md) {
+      @include text(5xl);
+    }
+
+    @include dark-global {
+      color: var(--color-white);
+    }
+  }
+
+  .section-heading__subtitle {
+    max-width: var(--container-xl);
+    margin: sp(4) auto 0;
+    @include text(base);
+    color: var(--color-gray-500);
+
+    @include dark-global {
+      color: var(--color-slate-400);
+    }
+  }
+}

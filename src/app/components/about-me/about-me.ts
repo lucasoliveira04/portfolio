@@ -1,12 +1,13 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { Icon } from '../icon/icon';
 import { CAREER_START, INTERESTS, SKILLS, TIMELINE } from '../../constants/about.constants';
 @Component({
   selector: 'app-about-me',
-  imports: [TranslateModule],
+  imports: [TranslateModule, Icon],
   templateUrl: './about-me.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './about-me.css',
+  styleUrl: './about-me.scss',
 })
 export class AboutMe {
   interests = INTERESTS.map((i) => ({ ...i, hover: false }));

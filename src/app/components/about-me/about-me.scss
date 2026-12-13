@@ -1,0 +1,25 @@
+@use 'abstracts' as *;
+
+@layer components {
+  // Fatos rápidos (local, experiência, foco, status).
+  .fact {
+    padding: sp(4);
+    background-color: var(--color-gray-100);
+    border-radius: var(--radius-xl);
+
+    @include dark {
+      background-color: var(--color-slate-800);
+    }
+  }
+
+  .fact__value {
+    margin-top: sp(1);
+    @include text(sm);
+    font-weight: 600;
+    color: var(--color-gray-900);
+
+    @include dark {
+      color: var(--color-white);
+    }
+  }
+}

@@ -1,24 +1,24 @@
 <section
   id="about"
-  class="third-page w-full min-h-screen bg-white dark:bg-slate-900 relative overflow-hidden font-[Inter] py-24 px-8 md:px-20 transition-colors duration-300"
+  class="section py-24 px-8 md:px-20"
 >
   <div
-    class="absolute right-0 top-0 w-[400px] h-[400px] bg-blue-200 dark:bg-blue-900/20 rounded-full blur-3xl opacity-30 pointer-events-none"
+    class="blob right-0 top-0 size-[400px] bg-blue-200 dark:bg-blue-900/20 opacity-30"
   ></div>
   <div
-    class="absolute left-0 bottom-0 w-[300px] h-[300px] bg-blue-100 dark:bg-blue-900/20 rounded-full blur-3xl opacity-20 pointer-events-none"
+    class="blob left-0 bottom-0 size-[300px] bg-blue-100 dark:bg-blue-900/20 opacity-20"
   ></div>
 
   <div class="max-w-7xl mx-auto relative z-10">
     <!-- Section header -->
-    <div class="text-center mb-16">
-      <span class="text-blue-600 dark:text-blue-400 font-semibold tracking-wide uppercase text-sm">
+    <div class="section-heading">
+      <span class="section-heading__label">
         {{ 'ABOUT.LABEL' | translate }}
       </span>
-      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mt-3">
+      <h2 class="section-heading__title">
         {{ 'ABOUT.TITLE' | translate }}
       </h2>
-      <p class="text-gray-500 dark:text-slate-400 mt-4 text-base max-w-xl mx-auto">
+      <p class="section-heading__subtitle">
         {{ 'ABOUT.SUBTITLE' | translate }}
       </p>
     </div>
@@ -35,50 +35,42 @@
 
         <!-- Quick facts -->
         <div class="grid grid-cols-2 gap-3 mt-2">
-          <div class="bg-gray-100 dark:bg-slate-800 rounded-xl p-4">
-            <span
-              class="text-xs uppercase tracking-wider font-semibold text-gray-400 dark:text-slate-500"
-            >
+          <div class="fact">
+            <span class="overline">
               {{ 'ABOUT.LOCATION_LABEL' | translate }}
             </span>
-            <p class="text-sm font-semibold text-gray-900 dark:text-white mt-1">
+            <p class="fact__value">
               {{ 'ABOUT.LOCATION_VALUE' | translate }}
             </p>
           </div>
-          <div class="bg-gray-100 dark:bg-slate-800 rounded-xl p-4">
-            <span
-              class="text-xs uppercase tracking-wider font-semibold text-gray-400 dark:text-slate-500"
-            >
+          <div class="fact">
+            <span class="overline">
               {{ 'ABOUT.EXPERIENCE_LABEL' | translate }}
             </span>
             <p
-              class="text-sm font-semibold text-gray-900 dark:text-white mt-1 flex flex-wrap gap-x-1"
+              class="fact__value flex flex-wrap gap-x-1"
             >
               @for (part of experienceParts; track $index) {
                 <span>{{ part.key | translate: { n: part.n } }}</span>
               }
             </p>
           </div>
-          <div class="bg-gray-100 dark:bg-slate-800 rounded-xl p-4">
-            <span
-              class="text-xs uppercase tracking-wider font-semibold text-gray-400 dark:text-slate-500"
-            >
+          <div class="fact">
+            <span class="overline">
               {{ 'ABOUT.FOCUS_LABEL' | translate }}
             </span>
-            <p class="text-sm font-semibold text-gray-900 dark:text-white mt-1">
+            <p class="fact__value">
               {{ 'ABOUT.FOCUS_VALUE' | translate }}
             </p>
           </div>
-          <div class="bg-gray-100 dark:bg-slate-800 rounded-xl p-4">
-            <span
-              class="text-xs uppercase tracking-wider font-semibold text-gray-400 dark:text-slate-500"
-            >
+          <div class="fact">
+            <span class="overline">
               {{ 'ABOUT.STATUS_LABEL' | translate }}
             </span>
             <p
-              class="text-sm font-semibold text-gray-900 dark:text-white mt-1 flex items-center gap-2"
+              class="fact__value flex items-center gap-2"
             >
-              <span class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></span>
+              <span class="status-dot"></span>
               {{ 'ABOUT.STATUS_VALUE' | translate }}
             </p>
           </div>
@@ -92,14 +84,9 @@
               (mouseleave)="interest.hover = false"
               [style.background-color]="interest.hover ? '#2563eb' : ''"
               [style.color]="interest.hover ? 'white' : ''"
-              class="group flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 rounded-lg text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:shadow-lg cursor-default"
+              class="chip chip--themed"
             >
-              <i
-                [class]="
-                  interest.icon +
-                  ' text-base transition-transform duration-300 group-hover:rotate-12'
-                "
-              ></i>
+              <app-icon [name]="interest.icon" class="chip__icon text-base" />
               {{ interest.label }}
             </span>
           }
@@ -110,7 +97,7 @@
       <div class="flex flex-col gap-6">
         <!-- Skills card -->
         <!-- <div
-          class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl p-6 shadow-sm"
+          class="card p-6"
         >
           <span
             class="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider"
@@ -139,7 +126,7 @@
 
         <!-- Timeline card -->
         <div
-          class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-2xl p-6 shadow-sm"
+          class="card p-6"
         >
           <span
             class="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider"
@@ -158,9 +145,7 @@
                   }
                 </div>
                 <div class="flex flex-col gap-0.5 pb-1">
-                  <span
-                    class="text-xs uppercase tracking-wider font-semibold text-gray-400 dark:text-slate-500"
-                  >
+                  <span class="overline">
                     {{ item.yearKey | translate }}
                   </span>
                   <p class="text-sm font-semibold text-gray-900 dark:text-white">

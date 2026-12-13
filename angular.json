@@ -8,16 +8,12 @@
   "newProjectRoot": "projects",
   "projects": {
     "portfolio": {
-      "i18n": {
-        "sourceLocale": "en",
-        "locales": {
-          "en-US": "src/app/assets/i18n/en.json",
-          "pt-BR": "src/app/assets/i18n/pt.json",
-          "es": "src/app/assets/i18n/es.json"
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
         }
       },
-      "projectType": "application",
-      "schematics": {},
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -27,19 +23,23 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.css"],
-            "polyfills": ["@angular/localize/init"]
+            "styles": [
+              "node_modules/@fontsource-variable/inter/index.css",
+              "src/tailwind.css",
+              "src/styles.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/styles"]
+            }
           },
           "configurations": {
-            "en-US": {
-              "localize": ["en-US"]
-            },
             "production": {
               "budgets": [
                 {
@@ -71,9 +71,6 @@
             },
             "development": {
               "buildTarget": "portfolio:build:development"
-            },
-            "en-US": {
-              "buildTarget": "portfolio:build:en-US"
             }
           },
           "defaultConfiguration": "development"

@@ -10,7 +10,6 @@ import {
 } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
-import { trigger, transition, style, animate } from '@angular/animations';
 
 interface Link {
   type: 'playstore' | 'github' | 'website';
@@ -42,34 +41,8 @@ interface Experience {
   standalone: true,
   imports: [TranslateModule, CommonModule],
   templateUrl: './second-page.html',
-  styleUrl: './second-page.css',
+  styleUrl: './second-page.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  animations: [
-    trigger('cardEnter', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(40px)' }),
-        animate(
-          '500ms cubic-bezier(0.4, 0, 0.2, 1)',
-          style({ opacity: 1, transform: 'translateY(0)' }),
-        ),
-      ]),
-    ]),
-    trigger('clientsExpand', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(-8px)' }),
-        animate(
-          '250ms cubic-bezier(0.4, 0, 0.2, 1)',
-          style({ opacity: 1, transform: 'translateY(0)' }),
-        ),
-      ]),
-      transition(':leave', [
-        animate(
-          '200ms cubic-bezier(0.4, 0, 0.2, 1)',
-          style({ opacity: 0, transform: 'translateY(-8px)' }),
-        ),
-      ]),
-    ]),
-  ],
 })
 export class SecondPage implements OnInit, AfterViewInit {
   expandedClients: number | null = null;
