@@ -1,9 +1,23 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { SOCIAL_LINKS } from '../../constants/social.constants';
 import { Icon } from '../icon/icon';
 import type { IconName } from '../icon/icons';
+import {
+  ContactError,
+  ContactForm,
+  ContactService,
+  EMPTY_CONTACT_FORM,
+} from '../../services/contact/contact.service';
+
+/** Mensagem exibida para cada motivo de falha do envio. */
+const ERROR_MESSAGES: Record<ContactError, string> = {
+  required: 'CONTACT.ERROR_REQUIRED',
+  email: 'CONTACT.ERROR_EMAIL',
+  rate_limited: 'CONTACT.ERROR_RATE',
+  failed: 'CONTACT.ERROR',
+};
 
 @Component({
   selector: 'app-contact',
@@ -14,10 +28,18 @@ import type { IconName } from '../icon/icons';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ContactComponent {
-  sending = false;
-  sent = false;
+  private readonly contactService = inject(ContactService);
 
-  form = { name: '', email: '', subject: '', message: '' };
+  // Estado em signals: a tela atualiza sozinha quando o fetch assíncrono termina.
+  readonly sending = signal(false);
+  readonly sent = signal(false);
+  /** Chave de tradução do erro atual (CONTACT.ERROR_*), ou null. */
+  readonly error = signal<string | null>(null);
+  readonly form = signal({ ...EMPTY_CONTACT_FORM });
+
+  /** Campo escondido (honeypot): pessoas não veem, bots costumam preencher. */
+  private website = '';
+  private sentTimer?: ReturnType<typeof setTimeout>;
 
   contactLinks: { label: string; value: string; href: string; icon: IconName; external: boolean }[] = [
     {
@@ -43,21 +65,37 @@ export class ContactComponent {
     },
   ];
 
-  setField(field: keyof typeof this.form, event: Event): void {
-    this.form[field] = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
+  setField(field: keyof ContactForm, event: Event): void {
+    const value = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
+    this.form.update((form) => ({ ...form, [field]: value }));
   }
 
-  sendMessage(): void {
-    const { name, email, message } = this.form;
-    if (!name.trim() || !email.trim() || !message.trim()) return;
+  setHoneypot(event: Event): void {
+    this.website = (event.target as HTMLInputElement).value;
+  }
 
-    this.sending = true;
+  async sendMessage(): Promise<void> {
+    if (this.sending()) return;
 
-    setTimeout(() => {
-      this.sending = false;
-      this.sent = true;
-      this.form = { name: '', email: '', subject: '', message: '' };
-      setTimeout(() => (this.sent = false), 5000);
-    }, 1200);
+    this.sending.set(true);
+    this.error.set(null);
+
+    const result = await this.contactService.send(this.form(), this.website);
+    this.sending.set(false);
+
+    if (!result.ok) {
+      this.showError(result.error);
+      return;
+    }
+
+    this.form.set({ ...EMPTY_CONTACT_FORM });
+    this.sent.set(true);
+    clearTimeout(this.sentTimer);
+    this.sentTimer = setTimeout(() => this.sent.set(false), 5000);
+  }
+
+  private showError(error: ContactError): void {
+    this.sent.set(false);
+    this.error.set(ERROR_MESSAGES[error]);
   }
 }
