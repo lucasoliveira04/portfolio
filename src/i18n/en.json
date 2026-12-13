@@ -7,6 +7,7 @@
     "HOME": "Home",
     "ABOUT": "About",
     "EXPERIENCE": "Experience",
+    "PROJECTS": "Projects",
     "CONTACT": "Contact"
   },
   "PROFILE": {
@@ -130,6 +131,57 @@
       "PROJECTS": "Delivered projects",
       "TECHNOLOGIES": "Technologies mastered",
       "COMMITMENT": "Commitment"
+    }
+  },
+  "PROJECTS": {
+    "LABEL": "Builds",
+    "TITLE": "Projects",
+    "SUBTITLE": "What I have built and how each project evolved",
+    "OPEN": "View details",
+    "CLOSE": "Close",
+    "REPOSITORY": "Repository",
+    "LINKS": {
+      "SITE": "Visit site",
+      "GAME": "Play",
+      "VIDEO": "Gameplay"
+    },
+    "VERSIONS": "Versions",
+    "VERSIONS_COUNT": "{{n}} versions",
+    "VERSIONS_ONE": "1 version",
+    "CURRENT": "Current",
+    "IN_PROGRESS": "In progress",
+    "ROLE": "My role",
+    "VISIT": "Open version",
+    "SOURCE": "Code",
+    "ITEMS": {
+      "PORTFOLIO": {
+        "NAME": "Personal portfolio",
+        "SUMMARY": "This website: my showcase, rewritten at every stage of my career since 2024.",
+        "DESCRIPTION": "Personal website that brings together my career path, experience and contact details. It started in 2024 as a project to learn React and was rewritten at every new stage, up to the current Angular version, with translations, dark mode and email sending through a serverless function on Vercel. The older versions are still online to show how it evolved.",
+        "VERSIONS": {
+          "V2": "Full migration to Angular, with standalone components and signals. New look with Tailwind CSS and dark mode, Portuguese and English translations, an experience timeline and a contact form that sends email through Resend in a serverless function.",
+          "V1_2": "Redesign with a hero on the first page and a hamburger menu on mobile. Added Portuguese and English translations, filterable projects, feedback and contact by email, and a resume in the visitor's language. The last React version.",
+          "V1_1": "Full rewrite with React 19 and Tailwind CSS: new layout with header and footer, a project carousel, star-rated feedback, a skills section animated with Motion and a downloadable resume.",
+          "V1_0": "First version, built to learn React: a single page in React 18 and plain CSS with an introduction, projects and a feedback board."
+        }
+      },
+      "JUST": {
+        "NAME": "Just",
+        "SUMMARY": "A social network I am building. In beta, not yet released.",
+        "DESCRIPTION": "Just is a social network I am building from scratch, from back end to front end, with authentication, a post feed and user and profile search. The project is in beta and has not been released yet.",
+        "VERSIONS": {
+          "BETA": "Beta in development: posting already works. The first public version is still to come."
+        }
+      },
+      "NOSSO_MAR": {
+        "NAME": "Nosso Mar: Salve os Patinhos",
+        "SUMMARY": "Educational game about beach pollution, built for a school by the UNINOVE Junior Enterprise.",
+        "DESCRIPTION": "A 2D game where the player protects the ocean and must rescue 20 rubber ducks scattered along the beach, learning about pollution along the way. Inspired by the real 1992 event when a cargo ship spilled 28,000 rubber ducks into the Pacific. Built by the UNINOVE Junior Enterprise for Colégio Emílio de Rousseau, which uses the game as a teaching resource, and presented at a cultural fair.",
+        "ROLE": "I led the development team: coordinated deliveries, gathered requirements with the school, supported technical decisions and built features in Unity and C#.",
+        "VERSIONS": {
+          "V1_0": "Complete version of the game: free movement across the map, dialogues and duck catching, player and duck animations, and saving the position and number of rescued ducks. Released on itch.io and as an Android APK."
+        }
+      }
     }
   },
   "ABOUT": {

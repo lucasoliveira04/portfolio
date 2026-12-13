@@ -1,0 +1,238 @@
+<section
+  id="projects"
+  class="section min-h-0 py-24 px-8 md:px-20"
+>
+  <div
+    class="blob left-0 top-0 size-[350px] bg-blue-100 dark:bg-blue-900/20 opacity-40"
+  ></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="section-heading">
+      <span class="section-heading__label">
+        {{ 'PROJECTS.LABEL' | translate }}
+      </span>
+      <h2 class="section-heading__title">
+        {{ 'PROJECTS.TITLE' | translate }}
+      </h2>
+      <p class="section-heading__subtitle">
+        {{ 'PROJECTS.SUBTITLE' | translate }}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (project of projects; track project.key) {
+        <button
+          type="button"
+          (click)="open(project)"
+          class="project-card card group p-6 text-left flex flex-col gap-4"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <span class="eyebrow">
+              {{ project.period }}
+              @if (!project.inProgress) {
+                · {{ versionsCountKey(project) | translate: { n: project.versions.length } }}
+              }
+            </span>
+            @if (project.inProgress) {
+              <span class="project-status">{{ 'PROJECTS.IN_PROGRESS' | translate }}</span>
+            } @else {
+              <app-icon name="code" class="text-blue-600 dark:text-blue-400" />
+            }
+          </div>
+
+          <div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">
+              {{ text(project, 'NAME') | translate }}
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-slate-400 mt-2 leading-relaxed">
+              {{ text(project, 'SUMMARY') | translate }}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            @for (tech of project.stack; track tech) {
+              <span class="project-tag">{{ tech }}</span>
+            }
+          </div>
+
+          <span
+            class="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-blue-400"
+          >
+            {{ 'PROJECTS.OPEN' | translate }}
+            <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Detalhes do projeto -->
+<dialog
+  #dialog
+  class="project-dialog"
+  [attr.aria-labelledby]="selected() ? 'project-dialog-title' : null"
+  (close)="onClosed()"
+  (click)="onDialogClick($event)"
+>
+  @if (selected(); as project) {
+    <div class="project-dialog__panel card">
+      <!-- Cabeçalho -->
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="eyebrow">{{ 'PROJECTS.TITLE' | translate }}</span>
+            @if (project.inProgress) {
+              <span class="project-status">{{ 'PROJECTS.IN_PROGRESS' | translate }}</span>
+            }
+          </div>
+          <h3
+            id="project-dialog-title"
+            class="mt-1 text-2xl font-bold text-gray-900 dark:text-white"
+          >
+            {{ text(project, 'NAME') | translate }}
+          </h3>
+        </div>
+        <button
+          type="button"
+          (click)="close()"
+          class="project-dialog__close"
+          [attr.aria-label]="'PROJECTS.CLOSE' | translate"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Descrição -->
+      <p class="mt-4 text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
+        {{ text(project, 'DESCRIPTION') | translate }}
+      </p>
+
+      @if (project.hasRole) {
+        <div class="project-role">
+          <span class="eyebrow">{{ 'PROJECTS.ROLE' | translate }}</span>
+          <p class="mt-1 text-sm text-gray-700 dark:text-slate-200 leading-relaxed">
+            {{ text(project, 'ROLE') | translate }}
+          </p>
+        </div>
+      }
+
+      <div class="flex flex-wrap gap-2 mt-4">
+        @for (tech of project.stack; track tech) {
+          <span class="project-tag">{{ tech }}</span>
+        }
+      </div>
+
+      <!-- Links -->
+      @if (project.links.length || project.repo) {
+      <div class="flex flex-wrap gap-3 mt-6">
+        @for (link of project.links; track link.url; let first = $first) {
+          <a
+            [href]="link.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+            [class.project-link--primary]="first"
+            [class.project-link--neutral]="!first"
+          >
+            @switch (link.type) {
+              @case ('GAME') {
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.79-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z" />
+                </svg>
+              }
+              @case ('VIDEO') {
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14M5 18h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"
+                  />
+                </svg>
+              }
+              @default {
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              }
+            }
+            {{ 'PROJECTS.LINKS.' + link.type | translate }}
+          </a>
+        }
+        @if (project.repo) {
+          <a
+            [href]="project.repo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link project-link--neutral"
+          >
+            <app-icon name="github" />
+            {{ 'PROJECTS.REPOSITORY' | translate }}
+          </a>
+        }
+      </div>
+      }
+
+      <!-- Versões -->
+      <h4 class="eyebrow mt-8 mb-4">{{ 'PROJECTS.VERSIONS' | translate }}</h4>
+
+      <ol class="project-versions">
+        @for (version of project.versions; track version.label) {
+          <li class="project-version" [class.project-version--current]="version.current">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="project-version__label">{{ version.label }}</span>
+              @if (version.current) {
+                <span class="project-version__badge">
+                  <span class="status-dot"></span>
+                  {{ 'PROJECTS.CURRENT' | translate }}
+                </span>
+              }
+              <span class="text-xs text-gray-400 dark:text-slate-500 ml-auto">
+                {{ version.period }}
+              </span>
+            </div>
+
+            <p class="mt-2 text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
+              {{ versionText(project, version) | translate }}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              @for (tech of version.stack; track tech) {
+                <span class="project-tag project-tag--small">{{ tech }}</span>
+              }
+            </div>
+
+            <div class="flex flex-wrap gap-4 mt-3 text-xs font-medium">
+              @if (version.url && !version.current) {
+                <a
+                  [href]="version.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  {{ 'PROJECTS.VISIT' | translate }} ↗
+                </a>
+              }
+              @if (sourceUrl(project, version); as source) {
+                <a
+                  [href]="source"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:underline"
+                >
+                  {{ 'PROJECTS.SOURCE' | translate }} ({{ version.tag }}) ↗
+                </a>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  }
+</dialog>

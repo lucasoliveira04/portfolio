@@ -1,7 +1,8 @@
 @use '../abstracts' as *;
 
 @layer components {
-  .overline {
+  // "overline" é também um utilitário do Tailwind (text-decoration), por isso outro nome.
+  .eyebrow {
     @include text(xs);
     font-weight: 600;
     letter-spacing: var(--tracking-wider);
