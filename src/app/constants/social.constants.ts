@@ -9,6 +9,6 @@ export const SOCIAL_LINKS = {
     email: 'lucasolisocialmedia@gmail.com',
     linkedin: 'linkedin.com/in/lucas-oliveira-campos',
     github: 'github.com/lucasoliveira04',
-    whatsapp: '+55 11 91551-1384',
+    whatsapp: '+55 11 95073-5140',
   },
 } as const;
